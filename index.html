@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jio AI Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0b63ce;--cyan:#00b8d9;--ink:#14243a;--muted:#6c7d91;--line:#e1eaf4;--bg:#f5f9ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(circle at 10% 0%,#e6f7ff 0,#f5f9ff 35%,#f7f9fc 75%)}
+.wrap{max-width:860px;margin:0 auto;padding:34px 18px 60px}
+.brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px;cursor:pointer}
+.brand-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#0866d6,#00b8d9);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;box-shadow:0 8px 22px #0b63ce33}
+.brand-name{font-weight:800;font-size:24px;color:#123052;letter-spacing:-.8px}.brand-name span{color:#0877d5}
+.hero{text-align:center;margin:6px 0 22px;transition:.25s}
+.hero h1{font-size:clamp(25px,4vw,35px);line-height:1.15;font-weight:800;letter-spacing:-1.2px;margin:0 0 8px;color:#142d4a}
+.hero p{color:var(--muted);font-size:14px;margin:0}
+body.searched .hero h1,body.searched .hero p{display:none}
+body.searched .hero{margin-bottom:10px}
+
+/* search box (Google-style: input and dropdown share one rounded card) */
+.searchbox{position:relative;background:#fff;border:1px solid #d7e3f0;border-radius:28px;
+  box-shadow:0 8px 28px #163b6212;transition:box-shadow .2s,border-color .2s;z-index:20}
+.searchbox.open,.searchbox:focus-within{border-color:#1684e8;box-shadow:0 10px 34px #0b63ce22}
+.sb-row{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 18px;min-height:54px}
+.sb-row svg{flex:none;color:#7b8ea3}
+#q{flex:1;border:0;outline:0;font:500 16px Inter,sans-serif;color:var(--ink);background:transparent;padding:10px 0;min-width:0}
+#q::placeholder{color:#9aabbd;font-weight:400}
+.sb-badge{flex:none;font-size:12px;font-weight:700;color:#0b63ce;background:#eaf5ff;border-radius:20px;padding:7px 12px;display:flex;gap:6px;align-items:center}
+.sb-clear{flex:none;border:0;background:none;font-size:20px;color:#8a9bb0;cursor:pointer;display:none;padding:4px 8px}
+.dropdown{display:none;border-top:1px solid var(--line);padding:6px 0 10px}
+.searchbox.open .dropdown{display:block}
+.dd-label{font-size:12px;font-weight:600;color:#7c8da1;padding:10px 20px 4px}
+.dd-item{display:flex;align-items:center;gap:14px;padding:9px 20px;cursor:pointer;font-size:15px}
+.dd-item svg{flex:none;color:#7b8ea3}
+.dd-item.active,.dd-item:hover{background:#eef5fc}
+.dd-item .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-item .cat{font-size:11px;font-weight:600;color:#1680ce;background:#eaf5ff;border-radius:12px;padding:3px 9px}
+.dd-item .rm{border:0;background:none;color:#8a9bb0;font-size:16px;cursor:pointer;padding:0 4px}
+.dd-item mark{background:none;font-weight:700;color:var(--ink)}
+.dd-item .txt span.dim{color:#5d7188}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}
+.chip{border:1px solid #dce7f2;background:#fff;border-radius:20px;padding:7px 13px;font:600 13px Inter,sans-serif;
+  color:#1a4269;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#0b78dc;color:#0866c9;background:#f3faff}
+.chip.on{background:linear-gradient(100deg,#0866d6,#00a9d4);color:#fff;border-color:transparent}
+.label{color:#5d7188;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin:24px 0 9px}
+
+/* answer */
+.answer{background:linear-gradient(135deg,#fff,#f4fbff);border:1px solid #d7eaf8;border-radius:18px;padding:18px 21px;margin:18px 0 6px;
+  box-shadow:0 6px 22px #0b63ce0d}
+.ans-head{display:flex;align-items:center;gap:8px;color:#1267b5;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.ans-head .mode{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;color:#8a9bb0;font-size:11px}
+.ans-body{font-size:15px;line-height:1.75;color:#243d56}
+.ans-body p{margin:0 0 8px}.ans-body ol,.ans-body ul{margin:6px 0 8px;padding-left:22px}
+.cite{display:inline-block;font-size:10px;font-weight:700;background:#dff0ff;color:#0b63ce;border-radius:8px;padding:0 5px;margin:0 1px;vertical-align:super;cursor:pointer}
+.cursor::after{content:"";display:inline-block;width:7px;height:16px;background:#0b78dc;margin-left:3px;vertical-align:-3px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.skeleton{height:12px;border-radius:6px;background:linear-gradient(90deg,#e8f0f8,#f5f9fd,#e8f0f8);background-size:200% 100%;animation:sh 1.2s infinite;margin:9px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0;font-size:11px;color:#8393a6}
+.meta b{color:#4f647a;font-weight:600}
+.warn{background:#fff8e6;border:1px solid #f5e1a4;color:#7a5b00;border-radius:12px;padding:9px 13px;font-size:12px;margin-top:10px}
+.err{background:#fff1f1;border:1px solid #f3c1c1;color:#8a1f1f;border-radius:12px;padding:12px 15px;font-size:13px;margin-top:16px}
+
+/* results */
+.card{background:#fff;border:1px solid #e6edf5;border-radius:16px;padding:15px 18px;margin:10px 0;box-shadow:0 5px 18px #183b5b08;
+  display:flex;gap:14px;scroll-margin-top:20px;transition:border-color .2s,box-shadow .2s}
+.card.flash{border-color:#1684e8;box-shadow:0 0 0 3px #1684e81f}
+.num{flex:none;width:26px;height:26px;border-radius:9px;background:#eaf5ff;color:#0b63ce;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.card h3{margin:0 0 3px;font-size:16px;color:#153756}
+.card .cat{color:#1680ce;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.card p{margin:0;color:#52667c;font-size:13.5px;line-height:1.65}
+.card mark{background:#fff2b3;border-radius:3px;padding:0 1px}
+.badges{display:none;flex-wrap:wrap;gap:5px;margin-top:9px}
+body.debug .badges{display:flex}
+.badge{font-size:10.5px;font-weight:600;background:#f1f5f9;color:#52667c;border-radius:8px;padding:3px 8px}
+.badge.k{background:#fff3e0;color:#a35a00}.badge.s{background:#e7f6ec;color:#17713a}.badge.r{background:#efe8ff;color:#5b34b3}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#5d7188;cursor:pointer;user-select:none}
+.toggle input{accent-color:#0b78dc}
+.row{display:flex;justify-content:space-between;align-items:center}
+
+.help{background:#112f4d;border-radius:18px;padding:18px 20px;color:#fff;margin-top:30px}
+.help p{color:#c4d6e8;font-size:13px;margin:5px 0 12px}
+.help a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px;font-size:13px}
+.foot{text-align:center;color:#91a0b1;font-size:11px;margin-top:22px}
+/* recent searches (home) */
+.rec{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #e6edf5;border-radius:14px;margin:6px 0;cursor:pointer;font-size:14.5px;transition:.15s}
+.rec:hover{border-color:#9fc9f3;background:#f6fbff}
+.rec svg{flex:none;color:#7b8ea3}.rec .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .del{border:0;background:#f1f5f9;color:#64778c;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1}
+.rec .del:hover{background:#fde8e8;color:#b42318}
+.link{border:0;background:none;color:#0b63ce;font:600 12.5px Inter,sans-serif;cursor:pointer;padding:4px 2px}
+.link:hover{text-decoration:underline}
+.src{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:#0b63ce;text-decoration:none}
+.src:hover{text-decoration:underline}.src small{color:#8a9bb0;font-weight:500;margin-left:6px}
+/* popup */
+.modal-bg{position:fixed;inset:0;background:#0b1b2e8c;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100;animation:fade .15s}
+.modal{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:26px 26px 22px;box-shadow:0 24px 70px #0b1b2e55;text-align:center;animation:pop .2s}
+.modal h2{margin:8px 0 6px;font-size:20px;letter-spacing:-.4px;color:#142d4a}
+.modal p{margin:0 0 10px;color:#52667c;font-size:14px;line-height:1.6}
+.m-ico{width:58px;height:58px;border-radius:18px;background:#fff4e0;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto}
+.m-q{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#f1f5f9;border-radius:10px;padding:5px 12px;font-size:13px;color:#33475c;margin-bottom:6px}
+.modal .chips{justify-content:center;margin:6px 0 4px}
+.m-actions{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:10px 20px;font:700 14px Inter,sans-serif;cursor:pointer;background:linear-gradient(100deg,#0866d6,#00a9d4);color:#fff;text-decoration:none}
+.btn.ghost{background:#eef4fb;color:#17466f}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:translateY(10px) scale(.97);opacity:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand" onclick="goHome()"><div class="brand-mark">✦</div><div class="brand-name">Jio<span>Search</span></div></div>
+  <div class="hero"><h1>What can we help you find?</h1><p>Ask naturally. Press Enter. Get a cited answer in seconds.</p></div>
+
+  <div class="searchbox" id="box">
+    <div class="sb-row">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" autofocus
+             placeholder="Ask anything: plans, recharge, data, network issues…" aria-label="Search">
+      <button class="sb-clear" id="clear" title="Clear" aria-label="Clear">×</button>
+      <div class="sb-badge">✦ AI</div>
+    </div>
+    <div class="dropdown" id="dd"></div>
+  </div>
+
+  <div class="chips" id="cats"></div>
+
+  <div id="home">
+    <div id="recentWrap" hidden>
+      <div class="row"><div class="label" style="margin:24px 0 9px">Recent searches</div><button class="link" id="clearAll">Clear all</button></div>
+      <div id="recentList"></div>
+    </div>
+    <div class="label">Quick explore</div>
+    <div class="chips" id="quick"></div>
+  </div>
+
+  <div id="out" hidden>
+    <div class="row" style="margin-top:14px">
+      <div class="meta" id="meta" style="margin:0"></div>
+      <label class="toggle"><input type="checkbox" id="dbg"> Show ranking details</label>
+    </div>
+    <div class="answer" id="answer">
+      <div class="ans-head">✦ AI answer <span class="mode" id="mode"></span></div>
+      <div class="ans-body" id="ansBody"></div>
+    </div>
+    <div id="related"></div>
+    <div class="label" id="srcLabel" hidden>Sources</div>
+    <div id="results"></div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="help"><b>Need more help?</b><p>Can't find what you need? Our team is happy to assist.</p>
+    <a id="mail" href="#">✉ Email support</a><a id="wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+  <div class="foot">Data: official Jio help pages and public plan reports · verify prices in MyJio<br>Hybrid search: BM25 + vectors · RRF fusion · reranking · RAG answers</div>
+</div>
+
+<div class="modal-bg" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="m-ico">🔎</div>
+    <h2 id="mTitle">Not related to Jio services</h2>
+    <div class="m-q" id="mQ"></div>
+    <p id="mMsg"></p>
+    <div class="label" style="margin:12px 0 4px">Try one of these</div>
+    <div class="chips" id="mEx"></div>
+    <div class="m-actions"><a class="btn ghost" id="mHelp" href="#">Contact support</a><button class="btn" id="mClose">Got it</button></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON = {
+  hist: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+  search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  trend: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>'
+};
+const box = $('#box'), input = $('#q'), dd = $('#dd');
+let items = [], active = -1, category = null, sugAbort = null, askAbort = null, timer = null;
+
+/* ---------- recent searches (stored in Redis, per browser) ---------- */
+let CID = null;
+try { CID = localStorage.getItem('jio_client_id'); } catch {}
+if (!CID) {
+  CID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2));
+  try { localStorage.setItem('jio_client_id', CID); } catch {}
+}
+const HDR = { 'X-Client-Id': CID };
+let recent = [];
+async function loadRecent() {
+  try { recent = (await (await fetch('/recent', { headers: HDR })).json()).recent || []; } catch {}
+  renderRecentHome();
+}
+async function delRecent(q) {
+  try { recent = (await (await fetch('/recent?q=' + encodeURIComponent(q), { method: 'DELETE', headers: HDR })).json()).recent || []; }
+  catch { recent = recent.filter(x => x !== q); }
+  renderRecentHome();
+}
+async function clearRecent() {
+  try { await fetch('/recent/all', { method: 'DELETE', headers: HDR }); } catch {}
+  recent = []; renderRecentHome();
+}
+function renderRecentHome() {
+  $('#recentWrap').hidden = !recent.length;
+  $('#recentList').innerHTML = recent.map((t, i) =>
+    `<div class="rec" data-ask="${esc(t)}">${ICON.hist}<span class="t">${esc(t)}</span>` +
+    `<button class="del" data-del="${i}" title="Delete this search" aria-label="Delete ${esc(t)}">×</button></div>`).join('');
+}
+$('#clearAll').onclick = clearRecent;
+
+/* ---------- dropdown ---------- */
+function renderDropdown(list, label) {
+  items = list; active = -1;
+  if (!list.length) { box.classList.remove('open'); dd.innerHTML = ''; return; }
+  const q = input.value.trim();
+  let html = '', lastKind = null;
+  list.forEach((it, i) => {
+    if (it.kind !== lastKind && it.kind !== 'sug') { html += `<div class="dd-label">${it.kind === 'hist' ? 'Recent searches' : 'Popular searches'}</div>`; }
+    lastKind = it.kind;
+    const icon = it.kind === 'hist' ? ICON.hist : it.kind === 'pop' ? ICON.trend : ICON.search;
+    let text = esc(it.text);
+    if (it.kind === 'sug' && q) {
+      const idx = it.text.toLowerCase().indexOf(q.toLowerCase());
+      text = idx === 0 ? `${esc(it.text.slice(0, q.length))}<span class="dim">${esc(it.text.slice(q.length))}</span>` : text;
+      text = idx === 0 ? text.replace(/^(.*?)<span/, '<b>$1</b><span') : text;
+    }
+    html += `<div class="dd-item" data-i="${i}">${icon}<span class="txt">${text}</span>` +
+      (it.category ? `<span class="cat">${esc(it.category)}</span>` : '') +
+      (it.kind === 'hist' ? `<button class="rm" data-rm="${i}" title="Remove">×</button>` : '') + `</div>`;
+  });
+  dd.innerHTML = html;
+  box.classList.add('open');
+}
+async function showDefault() {
+  const hist = recent.map(t => ({ text: t, kind: 'hist' }));
+  let pop = [];
+  try { pop = (await (await fetch('/popular?limit=5')).json()).popular.map(t => ({ text: t, kind: 'pop' })); } catch {}
+  if (input.value.trim()) return;
+  const seen = new Set(hist.map(h => h.text.toLowerCase()));
+  renderDropdown([...hist.slice(0, 5), ...pop.filter(p => !seen.has(p.text.toLowerCase()))].slice(0, 8));
+}
+async function showSuggestions() {
+  const v = input.value.trim();
+  $('#clear').style.display = input.value ? 'block' : 'none';
+  if (v.length < 2) { return v.length ? renderDropdown([]) : showDefault(); }
+  if (sugAbort) sugAbort.abort(); sugAbort = new AbortController();
+  try {
+    const r = await fetch('/suggestions?limit=7&prefix=' + encodeURIComponent(v), { signal: sugAbort.signal });
+    const s = (await r.json()).suggestions;
+    if (input.value.trim() !== v) return;
+    renderDropdown(s.map(x => ({ text: x.text, kind: 'sug', category: x.kind === 'topic' ? x.category : '' })));
+  } catch (e) { /* aborted */ }
+}
+input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(showSuggestions, 70); });
+input.addEventListener('focus', showSuggestions);
+input.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!items.length) return; e.preventDefault();
+    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    document.querySelectorAll('.dd-item').forEach((n, i) => n.classList.toggle('active', i === active));
+    input.value = items[active].text;
+  } else if (e.key === 'Enter') {
+    e.preventDefault(); ask(input.value);          // ← Enter is all you need
+  } else if (e.key === 'Escape') { box.classList.remove('open'); }
+});
+dd.addEventListener('mousedown', e => {
+  e.preventDefault();
+  const rm = e.target.closest('[data-rm]');
+  if (rm) { const t = items[+rm.dataset.rm].text; delRecent(t).then(() => { if (!input.value.trim()) showDefault(); }); return; }
+  const it = e.target.closest('.dd-item'); if (it) ask(items[+it.dataset.i].text);
+});
+document.addEventListener('click', e => { if (!box.contains(e.target)) box.classList.remove('open'); });
+$('#clear').onclick = () => { input.value = ''; input.focus(); showSuggestions(); };
+
+/* ---------- mini markdown ---------- */
+function md(text) {
+  const lines = esc(text).split('\n'); let html = '', list = null;
+  const close = () => { if (list) { html += `</${list}>`; list = null; } };
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d)\]/g, '<span class="cite" data-c="$1">$1</span>');
+  for (const ln of lines) {
+    let m;
+    if ((m = ln.match(/^\s*(\d+)[.)]\s+(.*)/))) { if (list !== 'ol') { close(); html += '<ol>'; list = 'ol'; } html += `<li>${inline(m[2])}</li>`; }
+    else if ((m = ln.match(/^\s*[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); html += '<ul>'; list = 'ul'; } html += `<li>${inline(m[1])}</li>`; }
+    else if (ln.trim()) { close(); html += `<p>${inline(ln)}</p>`; }
+  }
+  close(); return html;
+}
+function highlight(text, q) {
+  const words = [...new Set(q.toLowerCase().split(/\W+/).filter(w => w.length > 2))];
+  let out = esc(text);
+  words.forEach(w => { out = out.replace(new RegExp('\\b(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*)', 'gi'), '<mark>$1</mark>'); });
+  return out;
+}
+
+/* ---------- ask (SSE stream) ---------- */
+async function ask(query) {
+  query = (query || '').trim(); if (!query) return;
+  input.value = query; box.classList.remove('open'); input.blur();
+  $('#clear').style.display = 'block';
+  document.body.classList.add('searched'); $('#home').hidden = true; $('#out').hidden = false;
+  history.replaceState(null, '', '?q=' + encodeURIComponent(query));
+  closeModal(); $('#answer').hidden = false;
+  $('#ansBody').innerHTML = '<div class="skeleton" style="width:92%"></div><div class="skeleton" style="width:78%"></div><div class="skeleton" style="width:60%"></div>';
+  $('#results').innerHTML = ''; $('#related').innerHTML = ''; $('#meta').innerHTML = ''; $('#msg').innerHTML = ''; $('#mode').textContent = ''; $('#srcLabel').hidden = true;
+  if (askAbort) askAbort.abort(); askAbort = new AbortController();
+  let raw = '', started = false;
+  try {
+    const res = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json', ...HDR }, signal: askAbort.signal,
+      body: JSON.stringify({ query, top_k: 6, category }) });
+    if (!res.ok) throw new Error('Server returned ' + res.status);
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        const block = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        const ev = (block.match(/^event: (.*)$/m) || [])[1], data = JSON.parse((block.match(/^data: (.*)$/m) || [, 'null'])[1]);
+        if (ev === 'results') renderResults(query, data);
+        else if (ev === 'mode') $('#mode').textContent = data.mode === 'extractive' ? 'grounded extract' : data.mode.replace('llm:', '');
+        else if (ev === 'token') { if (!started) { started = true; } raw += data.text; $('#ansBody').innerHTML = md(raw); $('#ansBody').classList.add('cursor'); }
+        else if (ev === 'out_of_scope') { showOutOfScope(data); return; }
+        else if (ev === 'done') { $('#ansBody').classList.remove('cursor'); renderRelated(data.related); loadRecent(); }
+        else if (ev === 'error') throw new Error(data.message);
+      }
+    }
+    $('#ansBody').classList.remove('cursor');
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    $('#ansBody').innerHTML = '';
+    $('#msg').innerHTML = `<div class="err"><b>Search failed.</b> ${esc(e.message)}<br>Check that the API is running: <code>python -m uvicorn api:app</code></div>`;
+  }
+}
+function renderResults(q, { results, meta }) {
+  const m = [];
+  m.push(`<span><b>${meta.took_ms} ms</b> retrieval</span>`);
+  m.push(`<span>· ${meta.backend}${meta.cached ? ' · cached (Redis)' : ''}</span>`);
+  m.push(`<span>· ${meta.keyword_hits} keyword + ${meta.vector_hits} vector hits → RRF</span>`);
+  m.push(`<span>· rerank: ${meta.reranker}</span>`);
+  $('#meta').innerHTML = m.join(' ');
+  if (!meta.vector_search) $('#msg').innerHTML = `<div class="warn">Semantic (vector) search is off${meta.warnings?.length ? ': ' + esc(meta.warnings[0]) : ''}. Showing keyword results. Set <code>HF_TOKEN</code> and run <code>python ingest.py --recreate</code> for full hybrid search.</div>`;
+  $('#srcLabel').hidden = !results.length;
+  $('#results').innerHTML = results.map((r, i) => {
+    const s = r.scores, k = r.ranks;
+    const b = [];
+    if (k.keyword) b.push(`<span class="badge k">Keyword #${k.keyword}</span>`);
+    if (k.semantic) b.push(`<span class="badge s">Semantic #${k.semantic}</span>`);
+    b.push(`<span class="badge">RRF ${s.rrf.toFixed(4)}</span>`);
+    if (s.rerank !== undefined) b.push(`<span class="badge r">Rerank ${s.rerank.toFixed(3)}</span>`);
+    return `<div class="card" id="src${i + 1}"><div class="num">${i + 1}</div><div><div class="cat">${esc(r.category)}</div>
+      <h3>${esc(r.title)}</h3><p>${highlight(r.snippet, q)}</p>${srcLink(r)}<div class="badges">${b.join('')}</div></div></div>`;
+  }).join('');
+  if (!results.length) $('#ansBody').innerHTML = '<p>No matching documents found. Try different words.</p>';
+}
+function srcLink(r) {
+  if (!r.source_url || !/^https?:\/\//.test(r.source_url)) return '';
+  return `<a class="src" href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(r.source_name || 'link')} ↗` +
+    (r.verified_on ? `<small>checked ${esc(r.verified_on)}</small>` : '') + '</a>';
+}
+/* ---------- popup for unrelated questions ---------- */
+function showOutOfScope(d) {
+  if (askAbort) askAbort.abort();
+  $('#out').hidden = true; $('#home').hidden = false; document.body.classList.remove('searched');
+  $('#mQ').textContent = '“' + d.query + '”';
+  $('#mMsg').textContent = d.message;
+  $('#mEx').innerHTML = (d.examples || []).map(t => `<button class="chip" data-ask="${esc(t)}">${esc(t)}</button>`).join('');
+  $('#mHelp').href = $('#mail').href;
+  $('#modal').hidden = false; $('#mClose').focus();
+  loadRecent();
+}
+function closeModal() { if (!$('#modal').hidden) { $('#modal').hidden = true; } }
+$('#mClose').onclick = () => { closeModal(); input.focus(); input.select(); };
+$('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+function renderRelated(list) {
+  if (!list || !list.length) return;
+  $('#related').innerHTML = `<div class="label">Related questions</div><div class="chips">` +
+    list.map(t => `<button class="chip" data-ask="${esc(t)}">↳ ${esc(t)}</button>`).join('') + '</div>';
+}
+document.addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del) { e.stopPropagation(); delRecent(recent[+del.dataset.del]); return; }
+  const a = e.target.closest('[data-ask]'); if (a) { ask(a.dataset.ask); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  const c = e.target.closest('.cite');
+  if (c) { const n = document.getElementById('src' + c.dataset.c); if (n) { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 1400); } }
+});
+$('#dbg').onchange = e => document.body.classList.toggle('debug', e.target.checked);
+
+/* ---------- init ---------- */
+function goHome() {
+  document.body.classList.remove('searched'); $('#home').hidden = false; $('#out').hidden = true;
+  input.value = ''; history.replaceState(null, '', location.pathname); input.focus();
+}
+(async function init() {
+  [['📱 Plans','prepaid plans'],['⚡ Recharge','how to recharge online'],['📶 Data balance','check data balance'],
+   ['🌐 Network help','slow internet'],['💳 Payments','payment pending'],['🛡️ Safety','account security']]
+    .forEach(([l, q]) => $('#quick').insertAdjacentHTML('beforeend', `<button class="chip" data-ask="${esc(q)}">${l}</button>`));
+  try {
+    const cats = (await (await fetch('/categories')).json()).categories;
+    $('#cats').innerHTML = ['All', ...cats].map(c => `<button class="chip ${c === 'All' ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+    $('#cats').onclick = e => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      category = b.dataset.cat === 'All' ? null : b.dataset.cat;
+      document.querySelectorAll('#cats .chip').forEach(x => x.classList.toggle('on', x === b));
+      if (input.value.trim() && !$('#out').hidden) ask(input.value);
+    };
+    const cfg = await (await fetch('/config')).json();
+    $('#mail').href = 'mailto:' + cfg.email; $('#wa').href = cfg.whatsapp;
+  } catch {}
+  await loadRecent();
+  const q = new URLSearchParams(location.search).get('q'); if (q) ask(q);
+})();
+</script>
+</body>
+</html>

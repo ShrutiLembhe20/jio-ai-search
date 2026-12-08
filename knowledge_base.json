@@ -1,0 +1,606 @@
+[
+  {
+    "id": "customer-care",
+    "title": "Jio customer care numbers and support channels",
+    "category": "Support",
+    "content": "From a Jio number dial 199 for queries and 198 for complaints; both are toll-free. From a non-Jio phone or landline call 1800-889-9999. JioFiber and AirFiber support is 1800-896-9999, and device support for JioPhone, JioBharat and JioFi is 1800-890-9999. You can also chat with JioCare in the MyJio app, use WhatsApp support on 70007 70007, or use the contact form on jio.com.",
+    "tags": [
+      "customer care",
+      "helpline",
+      "199",
+      "198",
+      "1800 889 9999",
+      "whatsapp",
+      "complaint",
+      "support"
+    ],
+    "questions": [
+      "How to contact Jio customer care?",
+      "What is the Jio helpline number?",
+      "Jio WhatsApp support number"
+    ],
+    "source_name": "Jio regulatory page & Jio help",
+    "source_url": "https://www.jio.com/help/contact-us",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "port-to-jio",
+    "title": "Port your number to Jio (MNP)",
+    "category": "SIM & Porting",
+    "content": "To port a number to Jio, send an SMS in the format PORT <10-digit mobile number> to 1900 from the number you want to move. You receive a Unique Porting Code (UPC) by SMS from 1901, valid for 4 days. Then visit a Jio Store or retailer, or request free SIM home delivery, share the UPC and complete KYC with a valid ID and address proof such as Aadhaar, Voter ID, Passport or Driving Licence. Porting to Jio has no activation fee, delivery charge or security deposit. Clear any pending postpaid dues first.",
+    "tags": [
+      "port",
+      "mnp",
+      "upc",
+      "1900",
+      "switch network",
+      "keep number",
+      "sim"
+    ],
+    "questions": [
+      "How to port my number to Jio?",
+      "How to get a UPC code for porting?",
+      "How do I switch to Jio and keep my number?"
+    ],
+    "source_name": "Jio Help Centre – Port to Jio",
+    "source_url": "https://www.jio.com/port-to-jio-mnp",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "port-withdraw",
+    "title": "Cancel or withdraw a porting request",
+    "category": "SIM & Porting",
+    "content": "A subscriber can withdraw a mobile number portability request within 24 hours of submitting it by sending an SMS to 1900, as described in TRAI's MNP FAQ. If your Unique Porting Code expires before you complete porting, send PORT <10-digit number> to 1900 again to generate a new code. A UPC is rejected if dues are pending on the old connection.",
+    "tags": [
+      "port",
+      "cancel",
+      "withdraw",
+      "upc",
+      "expired",
+      "mnp"
+    ],
+    "questions": [
+      "How to cancel a porting request?",
+      "My UPC expired, what now?",
+      "Why was my porting request rejected?"
+    ],
+    "source_name": "TRAI – Mobile Number Portability FAQ",
+    "source_url": "https://trai.gov.in/faqcategory/mobile-number-portability",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "check-balance",
+    "title": "How to check Jio data balance and validity",
+    "category": "Account",
+    "content": "In the MyJio app, log in with an OTP and open Mobile, then My Plans to see data balance, validity and active plans. Without the app, send BAL to 199 from your Jio number for balance and validity, send MBAL to 55333 for data usage, or give a missed call to 1299 to receive balance details by SMS. You can also log in at jio.com. The messages are free.",
+    "tags": [
+      "balance",
+      "data",
+      "usage",
+      "validity",
+      "bal",
+      "199",
+      "55333",
+      "1299",
+      "myjio",
+      "remaining"
+    ],
+    "questions": [
+      "How to check my data balance?",
+      "How much data is left today?",
+      "Check Jio balance by SMS"
+    ],
+    "source_name": "Jio Help Centre – MyJio balance",
+    "source_url": "https://www.jio.com/help/faq/jio-apps/myjio/where-can-i-check-my-balance-details",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "check-plan",
+    "title": "Find your active plan and expiry date",
+    "category": "Account",
+    "content": "Open the MyJio app, tap Mobile and go to My Plans to view the active plan, its expiry date and remaining benefits. By SMS you can send MY PLAN to 199 to get your plan details, or BAL to 199 for balance and validity. On jio.com, sign in with your Jio number and OTP to see the same details.",
+    "tags": [
+      "plan",
+      "validity",
+      "expiry",
+      "active plan",
+      "my plan",
+      "renewal"
+    ],
+    "questions": [
+      "When does my plan expire?",
+      "How to check my current plan?",
+      "Check plan validity"
+    ],
+    "source_name": "Jio Help Centre – MyJio",
+    "source_url": "https://www.jio.com/help/faq/jio-apps/myjio/how-do-i-check-my-usage",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "recharge-how",
+    "title": "How to recharge a Jio prepaid number",
+    "category": "Recharge",
+    "content": "You can recharge through the MyJio app, jio.com, Jio Stores and retail outlets, or authorised third-party recharge apps. Enter the Jio mobile number, choose a plan, review the amount, validity and benefits, pay with UPI, card, net banking or wallet, and keep the transaction reference until the plan shows as active. Plan prices and benefits can vary by circle, so confirm in MyJio before paying.",
+    "tags": [
+      "recharge",
+      "prepaid",
+      "upi",
+      "myjio",
+      "pay",
+      "online",
+      "top up"
+    ],
+    "questions": [
+      "How can I recharge my mobile?",
+      "How to recharge Jio online?",
+      "Recharge Jio with UPI"
+    ],
+    "source_name": "Jio plan announcements (Fone Arena)",
+    "source_url": "https://www.fonearena.com/blog/496594/reliance-jio-3-year-prepaid-plan-rs-10000.html",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "recharge-failed",
+    "title": "Money deducted but Jio recharge not active",
+    "category": "Recharge",
+    "content": "If money was deducted but the plan is not active, check the recharge status and transaction history in MyJio or your payment app and wait a short while for processing. Do not pay again immediately. If it stays unresolved, contact Jio on 199 or 198 from a Jio number, or 1800-889-9999 from another phone, or raise a query in MyJio Help with your mobile number, amount, date and transaction reference.",
+    "tags": [
+      "recharge failed",
+      "deducted",
+      "not active",
+      "payment",
+      "refund",
+      "transaction"
+    ],
+    "questions": [
+      "Money deducted but recharge not done",
+      "Recharge successful but plan not active, what to do?",
+      "Wrong recharge refund"
+    ],
+    "source_name": "Jio Help Centre",
+    "source_url": "https://www.jio.com/help/contact-us",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "plans-hny-2026",
+    "title": "Jio Happy New Year 2026 prepaid plans",
+    "category": "Plans",
+    "content": "Jio's Happy New Year 2026 prepaid plans, launched in December 2025, include the Hero Annual Recharge at ₹3,599 for 365 days with 2.5GB per day and Google Gemini Pro access, a monthly Super Celebration plan at ₹500 for 28 days, and the Flexi Pack at ₹103 with 5GB for 28 days. They include unlimited 5G data on eligible plans and unlimited calling. Prices can vary and change, so verify in MyJio or jio.com.",
+    "tags": [
+      "plans",
+      "prepaid",
+      "happy new year",
+      "annual",
+      "3599",
+      "500",
+      "103",
+      "flexi",
+      "gemini"
+    ],
+    "questions": [
+      "What are Jio's latest prepaid plans?",
+      "Which Jio annual plan is available?",
+      "What is the Jio Flexi pack?"
+    ],
+    "source_name": "India.com / Cashify (plan report)",
+    "source_url": "https://www.india.com/technology/jio-happy-new-year-2026-plans-tariffs-data-limits-ai-features-all-you-need-to-know-8229825/",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "plans-hny-2-0",
+    "title": "Jio Happy New Year 2.0 plans (November 2026)",
+    "category": "Plans",
+    "content": "In November 2026 Jio launched its Happy New Year 2.0 prepaid portfolio with new ₹399 and ₹3,999 plans. They offer unlimited 4G and 5G data, unlimited voice calls and 100 SMS per day, paired with entertainment, productivity and cloud-storage benefits. Check the MyJio app for current eligibility and circle-specific pricing.",
+    "tags": [
+      "plans",
+      "happy new year 2.0",
+      "399",
+      "3999",
+      "unlimited 5g",
+      "prepaid",
+      "new"
+    ],
+    "questions": [
+      "What is the Jio ₹399 plan?",
+      "What are the newest Jio plans?",
+      "Jio Happy New Year 2.0 offer"
+    ],
+    "source_name": "Business Today",
+    "source_url": "https://www.businesstoday.in/technology/news/story/jio-launches-happy-new-year-2-0-plans-with-unlimited-5g-data-check-price-benefits-validity-569226-2026-11-24",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "plans-84-day",
+    "title": "Jio 84-day plans and value packs",
+    "category": "Plans",
+    "content": "Jio's 84-day prepaid plans typically include unlimited voice calling, daily data and daily SMS. The ₹859 pack gives 84 days validity with 2GB per day (168GB total) and is available to all prepaid users without circle restrictions, as reported in August 2026. The JioBharat phone plan at ₹369 also offers 84 days. Always confirm the current price in MyJio.",
+    "tags": [
+      "84 days",
+      "859",
+      "369",
+      "jiobharat",
+      "validity",
+      "value plan",
+      "cheap",
+      "budget"
+    ],
+    "questions": [
+      "Which Jio plan has 84 days validity?",
+      "What is the cheapest Jio plan with 84 days?",
+      "Jio 859 plan benefits"
+    ],
+    "source_name": "India.com / TelecomTalk",
+    "source_url": "https://www.india.com/technology/reliance-jio-cheapest-prepaid-plan-get-84-days-validity-168gb-data-unlimited-calls-check-details-here-8502538/",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "plan-3-year",
+    "title": "Jio 3-year prepaid plan",
+    "category": "Plans",
+    "content": "Jio launched a three-year prepaid plan priced at ₹10,000 from 7 November 2026, as an extension of its annual plans. It is available through the MyJio app, jio.com, Jio Stores and authorised recharge channels across India.",
+    "tags": [
+      "3 year",
+      "long validity",
+      "10000",
+      "prepaid",
+      "annual"
+    ],
+    "questions": [
+      "Does Jio have a 3 year plan?",
+      "What is the Jio ₹10,000 plan?"
+    ],
+    "source_name": "Fone Arena",
+    "source_url": "https://www.fonearena.com/blog/496594/reliance-jio-3-year-prepaid-plan-rs-10000.html",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "data-addon",
+    "title": "Buy extra data with a Jio data add-on",
+    "category": "Plans",
+    "content": "If your daily high-speed data is used up, buy a data add-on or booster from the MyJio app or jio.com. The Flexi Pack at ₹103 provides 5GB valid for 28 days, and smaller add-on packs exist at lower prices. Add-on data is used on top of your base plan, so keep your main plan active. Prices vary, so check MyJio.",
+    "tags": [
+      "data add-on",
+      "booster",
+      "extra data",
+      "flexi",
+      "top up",
+      "data over"
+    ],
+    "questions": [
+      "How to buy extra data?",
+      "My daily data is over, how to get more?",
+      "What is a data booster pack?"
+    ],
+    "source_name": "India.com (plan report)",
+    "source_url": "https://www.india.com/technology/jio-happy-new-year-2026-plans-tariffs-data-limits-ai-features-all-you-need-to-know-8229825/",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "5g-jio",
+    "title": "Use Jio True 5G",
+    "category": "Network",
+    "content": "Jio's unlimited 5G data is offered on eligible prepaid plans such as the Happy New Year plans. To use it you need a 5G-capable phone, a 5G SIM profile, and to be in a Jio True 5G coverage area. Turn on 5G in the phone's mobile network settings and choose the 5G/4G auto option. If the 5G icon does not appear, restart the phone and check your plan's 5G eligibility in MyJio.",
+    "tags": [
+      "5g",
+      "true 5g",
+      "unlimited 5g",
+      "network mode",
+      "compatibility"
+    ],
+    "questions": [
+      "Does my phone support 5G?",
+      "How to turn on Jio 5G?",
+      "Why is 5G not showing?"
+    ],
+    "source_name": "Business Today (plan report)",
+    "source_url": "https://www.businesstoday.in/amp/technology/news/story/jio-launches-happy-new-year-2-0-plans-with-unlimited-5g-data-check-price-benefits-validity-569226-2026-11-24",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "slow-internet",
+    "title": "Fix slow Jio mobile internet",
+    "category": "Network",
+    "content": "Turn airplane mode on for ten seconds and off again, then restart the phone. Check that mobile data is on, that your daily high-speed data is not exhausted in MyJio (speed drops after the limit), and test in another location because indoor coverage varies. If it continues, report the area, time and device model to JioCare on 199 or via MyJio Help.",
+    "tags": [
+      "slow internet",
+      "speed",
+      "data",
+      "lag",
+      "network",
+      "troubleshooting",
+      "buffering"
+    ],
+    "questions": [
+      "Why is my internet slow?",
+      "How to fix slow mobile data?",
+      "Jio internet speed problem"
+    ],
+    "source_name": "Jio Help Centre (general guidance)",
+    "source_url": "https://www.jio.com/help",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "no-network",
+    "title": "Jio SIM shows no network or no signal",
+    "category": "Network",
+    "content": "Check that airplane mode is off and the SIM is enabled in phone settings. Restart the device, set network mode to automatic and try outdoors or in another area. If neighbours also have no signal, it may be a local outage; report it to Jio on 199 or 198 with your location. Try the SIM in another phone to rule out a handset fault.",
+    "tags": [
+      "no network",
+      "no signal",
+      "sim",
+      "outage",
+      "coverage",
+      "troubleshooting"
+    ],
+    "questions": [
+      "Why does my phone show no network?",
+      "No signal on my Jio SIM",
+      "Jio network down in my area"
+    ],
+    "source_name": "Jio Help Centre (general guidance)",
+    "source_url": "https://www.jio.com/help",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "sim-not-detected",
+    "title": "Jio SIM not detected or 'Invalid SIM'",
+    "category": "SIM & Porting",
+    "content": "Restart the phone, remove and reinsert the SIM carefully, and clean the gold contacts with a dry cloth. Test the SIM in another compatible phone. If it still is not detected, the SIM may be damaged; visit a Jio Store with a valid ID to get a replacement while keeping the same number.",
+    "tags": [
+      "sim not detected",
+      "invalid sim",
+      "no sim",
+      "damaged",
+      "replacement"
+    ],
+    "questions": [
+      "Why is my SIM not detected?",
+      "SIM card not working, what should I do?"
+    ],
+    "source_name": "Jio Help Centre (general guidance)",
+    "source_url": "https://www.jio.com/help",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "sim-lost-block",
+    "title": "Block a lost Jio SIM or get a replacement",
+    "category": "SIM & Porting",
+    "content": "If your SIM is lost or stolen, call 198 from another Jio number or 1800-889-9999 from any other phone to block it, or suspend services from Manage Services in the MyJio app. Then visit a Jio Store or retailer with a valid ID to get a replacement SIM with the same number. A SIM change can also be initiated by SMS SIMCHG followed by the 19-digit number of the new SIM to 199.",
+    "tags": [
+      "lost sim",
+      "stolen",
+      "block sim",
+      "replacement",
+      "duplicate sim",
+      "simchg"
+    ],
+    "questions": [
+      "How to block a lost Jio SIM?",
+      "How to get a duplicate Jio SIM?",
+      "How to replace a damaged SIM?"
+    ],
+    "source_name": "Bajaj Finserv / Jio care guidance",
+    "source_url": "https://www.bajajfinserv.in/how-to-block-jio-sim",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "postpaid-bill",
+    "title": "View and pay your Jio postpaid bill",
+    "category": "Billing",
+    "content": "In the MyJio app you can view billing and payment history, check usage for the current cycle and pay your bill. By SMS you can send BILL to 199 from your Jio number to know your bill amount. For disputed charges, raise a query in MyJio Help or call 199 and keep your bill date and amount ready.",
+    "tags": [
+      "postpaid",
+      "bill",
+      "pay bill",
+      "invoice",
+      "outstanding",
+      "charges"
+    ],
+    "questions": [
+      "How to view my postpaid bill?",
+      "How to pay my Jio bill online?",
+      "Why is my bill higher than usual?"
+    ],
+    "source_name": "Jio Help Centre – Postpaid Plus FAQ",
+    "source_url": "https://www.jio.com/help/faq/mobile/postpaid-offerings/about-postpaid-plus/how-do-i-contact-customer-care",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "payment-pending",
+    "title": "UPI or card payment pending for Jio recharge or bill",
+    "category": "Billing",
+    "content": "A pending payment usually resolves on its own within a short time. Check the status in your UPI or banking app and in MyJio transaction history, and do not retry immediately. If the amount is debited but the recharge is not applied, the bank normally reverses failed transactions automatically within a few working days; contact Jio on 199 if the plan is still inactive.",
+    "tags": [
+      "payment pending",
+      "upi",
+      "stuck",
+      "processing",
+      "debited",
+      "failed payment"
+    ],
+    "questions": [
+      "Payment is pending, what should I do?",
+      "UPI payment failed but money debited",
+      "Why is my payment stuck in processing?"
+    ],
+    "source_name": "Jio Help Centre (general guidance)",
+    "source_url": "https://www.jio.com/help/contact-us",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "complaint-track",
+    "title": "Track a Jio complaint",
+    "category": "Support",
+    "content": "Open the MyJio app to track complaints and troubleshoot issues. Complaints can be raised by calling 198 from a Jio number or 1800-889-9999 from another phone, through JioCare chat, or via the contact form on jio.com. Note your complaint or service-request number for follow-up.",
+    "tags": [
+      "complaint",
+      "status",
+      "track",
+      "ticket",
+      "service request"
+    ],
+    "questions": [
+      "How to check complaint status?",
+      "How to track my support request?",
+      "How do I raise a complaint with Jio?"
+    ],
+    "source_name": "Jio Help Centre",
+    "source_url": "https://www.jio.com/help/contact-us",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "escalation-appellate",
+    "title": "Escalate an unresolved complaint to the Appellate Authority",
+    "category": "Support",
+    "content": "If Jio customer care does not resolve your complaint, you can escalate to the Appellate Authority of your telecom circle. For Maharashtra and Goa the TRAI-listed contact is appellate.mah@jio.com, with the office at Downtown The City Centre, Off Karve Road, Erandwane, Pune. Keep your complaint number and previous correspondence ready.",
+    "tags": [
+      "escalate",
+      "appellate",
+      "unresolved",
+      "maharashtra",
+      "grievance",
+      "trai"
+    ],
+    "questions": [
+      "How to escalate a Jio complaint?",
+      "Jio appellate authority Maharashtra",
+      "My complaint is not resolved"
+    ],
+    "source_name": "TRAI – Appellate Authorities",
+    "source_url": "https://www.trai.gov.in/node/14756",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "international-roaming",
+    "title": "Jio international roaming",
+    "category": "Roaming",
+    "content": "Activate an international roaming pack in the MyJio app before you travel, as roaming does not work without an active pack. The international roaming helpline is +91 7018899999 (toll-free from Jio numbers abroad). Check country coverage and pack prices in MyJio.",
+    "tags": [
+      "roaming",
+      "international",
+      "abroad",
+      "travel",
+      "pack",
+      "isd"
+    ],
+    "questions": [
+      "How to activate international roaming?",
+      "Will my Jio SIM work abroad?",
+      "Jio roaming helpline number"
+    ],
+    "source_name": "Jio customer care directory",
+    "source_url": "https://www.indiacustomercare.com/relaince-jio-customer-care-1800-88-99999",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "fiber-support",
+    "title": "JioFiber and JioAirFiber support",
+    "category": "Support",
+    "content": "For JioFiber or JioAirFiber, call 1800-896-9999 (24/7) or use WhatsApp support on 70005 70005. You can check your JioFiber plan, data quota and balance by signing in at jio.com with your registered mobile number or JioFiber Service ID, or through the MyJio app.",
+    "tags": [
+      "jiofiber",
+      "airfiber",
+      "broadband",
+      "wifi router",
+      "fiber"
+    ],
+    "questions": [
+      "JioFiber customer care number",
+      "How to check JioFiber plan balance?",
+      "JioAirFiber support"
+    ],
+    "source_name": "Jio Help Centre – JioFiber",
+    "source_url": "https://www.jio.com/help/faq/jiofiber/services/jiocentrex/how-do-i-check-my-jiofiber-plan-balance-validity",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "spam-fraud",
+    "title": "Report spam calls and fraud",
+    "category": "Safety",
+    "content": "Never share OTPs, UPI PINs or passwords with callers claiming to be from Jio. Report suspected fraud communication at the Sanchar Saathi portal (sancharsaathi.gov.in) using the Chakshu option, report financial fraud on the national cybercrime helpline 1930 or cybercrime.gov.in, and register for Do Not Disturb with your operator to reduce promotional calls and SMS. You can also tell Jio customer care on 198.",
+    "tags": [
+      "spam",
+      "fraud",
+      "scam",
+      "dnd",
+      "phishing",
+      "otp",
+      "cyber crime",
+      "1930"
+    ],
+    "questions": [
+      "How to block spam calls?",
+      "How to report a fraud call?",
+      "I got a scam message, what should I do?"
+    ],
+    "source_name": "Sanchar Saathi (DoT) / National Cyber Crime Portal",
+    "source_url": "https://sancharsaathi.gov.in",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "account-security",
+    "title": "Keep your Jio account secure",
+    "category": "Safety",
+    "content": "Log in to MyJio only with your own OTP, never share the OTP, and download the app only from the Google Play Store or Apple App Store. If you suspect someone is misusing your number, call 198 from a Jio number or 1800-889-9999, and ask for the SIM to be blocked if the phone is lost.",
+    "tags": [
+      "security",
+      "otp",
+      "hacked",
+      "account",
+      "safe",
+      "myjio",
+      "privacy"
+    ],
+    "questions": [
+      "How to keep my Jio account secure?",
+      "I think my account was hacked"
+    ],
+    "source_name": "Jio Help Centre (general guidance)",
+    "source_url": "https://www.jio.com/help",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "myjio-app",
+    "title": "The MyJio app: what you can do",
+    "category": "Account",
+    "content": "The MyJio app lets you recharge, check balance and validity, view usage, pay postpaid bills, activate packs, track complaints and chat with JioCare. Log in with an OTP sent to your Jio number. It is available on the Google Play Store and the Apple App Store.",
+    "tags": [
+      "myjio",
+      "app",
+      "login",
+      "otp",
+      "jiocare",
+      "features"
+    ],
+    "questions": [
+      "What can I do in the MyJio app?",
+      "How to log in to MyJio?",
+      "How to chat with JioCare?"
+    ],
+    "source_name": "Jio Help Centre – MyJio",
+    "source_url": "https://www.jio.com/help/faq/jio-apps/myjio/where-can-i-check-my-balance-details",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "jio-store",
+    "title": "Find a Jio Store or retailer",
+    "category": "SIM & Porting",
+    "content": "For SIM replacement, KYC, porting and plan help, visit a nearby Jio Store or authorised retailer. Carry a valid photo ID and address proof such as Aadhaar. Home delivery of new SIMs and porting SIMs is also offered free of charge from jio.com in supported areas.",
+    "tags": [
+      "store",
+      "nearest",
+      "retailer",
+      "service centre",
+      "kyc",
+      "sim home delivery"
+    ],
+    "questions": [
+      "Where is the nearest Jio store?",
+      "How to find a Jio service centre?",
+      "What documents do I need for a new SIM?"
+    ],
+    "source_name": "Jio – Port to Jio",
+    "source_url": "https://www.jio.com/port-to-jio-mnp",
+    "verified_on": "2026-12-04"
+  }
+]
